@@ -2,6 +2,35 @@
 
 把一个英文字体的字形合进中文字体，并按底字体的原生字宽把英文压紧，做出「中英混排、等宽对齐」的字幕字体。
 
+## 功能
+
+- 按底字体 ASCII 字宽自动算压缩比（`--condense auto`），两个英文字母 ≈ 一个汉字
+- 数字、CJK 标点、私用区默认保留底字体字形（可 `--replace-all`）
+- 英文字体独有的字符自动补进来（`--no-add-missing` 可关）
+- 自动修复底字体不规范的 `vmtx` 表，输出字体比原字体更规范
+
+## 安装
+
+```bash
+pip install fonttools
+```
+
+仓库里只有脚本，**不含字体文件**（授权原因见本页折叠部分）。
+
+## 使用
+
+```bash
+python merge_font.py --base 汇文港黑.ttf --over FiraCode-Regular.ttf --out out.ttf
+python patch_zero.py   # 可选：把数字 0 换成斜杠 0
+```
+
+参数：`--condense auto|0.9`、`--keep-digits`、`--keep-punct`、`--no-add-missing`、`--replace-all`、`--scale 0.5`。
+
+<details>
+<summary>详细说明（原有内容）</summary>
+
+把一个英文字体的字形合进中文字体，并按底字体的原生字宽把英文压紧，做出「中英混排、等宽对齐」的字幕字体。
+
 最初是为了把 **Fira Code** 的字母合进 **汇文港黑**，做成等宽字幕字体（英文 506 / 汉字 1000，两个英文字母 ≈ 一个汉字宽）。
 
 > 本仓库**只放脚本，不附带任何字体文件**，原因见 [NOTICE.md](NOTICE.md)。
@@ -52,3 +81,5 @@ python merge_font.py --base 汇文港黑.ttf --over FiraCode-Regular.ttf --out o
 ## 许可
 
 脚本本身 [MIT](LICENSE)。字体文件不随仓库分发，各自遵循上游许可。
+
+</details>
