@@ -26,6 +26,17 @@ python patch_zero.py   # 可选：把数字 0 换成斜杠 0
 
 参数：`--condense auto|0.9`、`--keep-digits`、`--keep-punct`、`--no-add-missing`、`--replace-all`、`--scale 0.5`。
 
+## 参与程度
+
+| 环节 | 谁做的 |
+| --- | --- |
+| 需求、方向、验收 | 用户 |
+| 代码实现、文档、调试 | AI（DeepSeek Harness 会话） |
+
+合并算法与脚本由 AI 写；字体能不能公开发布由你拍板（见 NOTICE）。
+
+> 仓库的提交作者都是账号本人——AI 没有独立账号，所以参与程度只能这样说明，`git log` 里看不出来。
+
 <details>
 <summary>详细说明（原有内容）</summary>
 
